@@ -88,6 +88,245 @@ interface WeaknessRatings {
   armIntegrity: number
   endurance: number
 }
+interface AppSettings {
+  theme: 'dark' | 'amoled' | 'white' | 'glass' | 'blackgold'
+  animations: boolean
+  glassmorphism: boolean
+  widgets: {
+    todayHero: boolean
+    heatmap: boolean
+    streak: boolean
+    achievements: boolean
+    deloadNote: boolean
+  }
+}
+interface StreakData {
+  current: number
+  best: number
+  lastDate: string
+}
+interface AchievementData {
+  firstWorkout: boolean
+  streak7: boolean
+  streak30: boolean
+  newPR: boolean
+  sessions10: boolean
+}
+
+type ThemeName = AppSettings['theme']
+
+interface ThemeConfig {
+  bg: string
+  surface: string
+  surfaceAlt: string
+  border: string
+  text: string
+  textSec: string
+  textMuted: string
+  textDim: string
+  accent: string
+  headerBg: string
+  glass: boolean
+  inputBg: string
+  inputBorder: string
+  placeholder: string
+  green: string
+  red: string
+  blue: string
+}
+
+// ─── Themes ───────────────────────────────────────────────────────────────────
+
+const THEMES: Record<ThemeName, ThemeConfig> = {
+  dark: {
+    bg: '#08090a',
+    surface: 'rgba(255,255,255,0.025)',
+    surfaceAlt: 'rgba(255,255,255,0.018)',
+    border: 'rgba(255,255,255,0.06)',
+    text: '#ede9e3',
+    textSec: '#8c8986',
+    textMuted: '#4a4846',
+    textDim: '#3a3836',
+    accent: '#c8a84b',
+    headerBg: 'rgba(8,9,10,0.94)',
+    glass: false,
+    inputBg: 'rgba(255,255,255,0.04)',
+    inputBorder: 'rgba(255,255,255,0.09)',
+    placeholder: '#3a3836',
+    green: '#52b788',
+    red: '#e05252',
+    blue: '#5b8dee',
+  },
+  amoled: {
+    bg: '#000000',
+    surface: 'rgba(255,255,255,0.04)',
+    surfaceAlt: 'rgba(255,255,255,0.028)',
+    border: 'rgba(255,255,255,0.09)',
+    text: '#ffffff',
+    textSec: '#b0b0b0',
+    textMuted: '#707070',
+    textDim: '#505050',
+    accent: '#c8a84b',
+    headerBg: 'rgba(0,0,0,0.97)',
+    glass: false,
+    inputBg: 'rgba(255,255,255,0.06)',
+    inputBorder: 'rgba(255,255,255,0.12)',
+    placeholder: '#444444',
+    green: '#52b788',
+    red: '#e05252',
+    blue: '#5b8dee',
+  },
+  white: {
+    bg: '#f2f1ef',
+    surface: 'rgba(0,0,0,0.04)',
+    surfaceAlt: 'rgba(0,0,0,0.025)',
+    border: 'rgba(0,0,0,0.08)',
+    text: '#1a1918',
+    textSec: '#555350',
+    textMuted: '#888682',
+    textDim: '#aaa8a6',
+    accent: '#b8941e',
+    headerBg: 'rgba(242,241,239,0.94)',
+    glass: false,
+    inputBg: 'rgba(0,0,0,0.05)',
+    inputBorder: 'rgba(0,0,0,0.1)',
+    placeholder: '#aaaaaa',
+    green: '#3a8f62',
+    red: '#c03232',
+    blue: '#3a6bbf',
+  },
+  glass: {
+    bg: 'linear-gradient(135deg, #0c1118 0%, #0d1423 60%, #110d1a 100%)',
+    surface: 'rgba(255,255,255,0.07)',
+    surfaceAlt: 'rgba(255,255,255,0.04)',
+    border: 'rgba(255,255,255,0.12)',
+    text: '#e8e6e3',
+    textSec: '#8c8986',
+    textMuted: '#4a4846',
+    textDim: '#3a3836',
+    accent: '#7eb8f7',
+    headerBg: 'rgba(13,17,23,0.65)',
+    glass: true,
+    inputBg: 'rgba(255,255,255,0.06)',
+    inputBorder: 'rgba(255,255,255,0.14)',
+    placeholder: '#3a3836',
+    green: '#52b788',
+    red: '#e05252',
+    blue: '#7eb8f7',
+  },
+  blackgold: {
+    bg: '#080600',
+    surface: 'rgba(200,168,75,0.06)',
+    surfaceAlt: 'rgba(200,168,75,0.03)',
+    border: 'rgba(200,168,75,0.14)',
+    text: '#f0e8d0',
+    textSec: '#a09070',
+    textMuted: '#6a5a38',
+    textDim: '#4a3a20',
+    accent: '#c8a84b',
+    headerBg: 'rgba(8,6,0,0.95)',
+    glass: false,
+    inputBg: 'rgba(200,168,75,0.06)',
+    inputBorder: 'rgba(200,168,75,0.14)',
+    placeholder: '#4a3a20',
+    green: '#52b788',
+    red: '#e05252',
+    blue: '#5b8dee',
+  },
+}
+
+const THEME_LABELS: Record<ThemeName, string> = {
+  dark: 'Dark Mode',
+  amoled: 'AMOLED Black',
+  white: 'Minimal White',
+  glass: 'Glassmorphism',
+  blackgold: 'Black · Gold',
+}
+
+const BADGE_DEFS: {
+  key: keyof AchievementData
+  label: string
+  desc: string
+  icon: string
+}[] = [
+  {
+    key: 'firstWorkout',
+    label: 'First Workout',
+    desc: 'Complete your first exercise',
+    icon: '🏋️',
+  },
+  {
+    key: 'streak7',
+    label: '7-Day Streak',
+    desc: 'Train 7 days in a row',
+    icon: '🔥',
+  },
+  {
+    key: 'streak30',
+    label: '30-Day Streak',
+    desc: 'Train 30 days in a row',
+    icon: '⚡',
+  },
+  {
+    key: 'newPR',
+    label: 'New PR',
+    desc: 'Log a second progress entry',
+    icon: '📈',
+  },
+  {
+    key: 'sessions10',
+    label: 'Table Veteran',
+    desc: 'Log 10 table sessions',
+    icon: '🤝',
+  },
+]
+
+// ─── Theme-aware style helpers ────────────────────────────────────────────────
+
+function cardSt(
+  T: ThemeConfig,
+  gl: boolean,
+  extra?: React.CSSProperties,
+): React.CSSProperties {
+  return {
+    background: T.surface,
+    border: `1px solid ${T.border}`,
+    borderRadius: 14,
+    padding: '20px 22px',
+    ...(( T.glass || gl) && {
+      backdropFilter: 'blur(20px)',
+      WebkitBackdropFilter: 'blur(20px)',
+    }),
+    ...extra,
+  }
+}
+
+function inputSt(T: ThemeConfig): React.CSSProperties {
+  return {
+    width: '100%',
+    padding: '9px 12px',
+    borderRadius: 8,
+    background: T.inputBg,
+    border: `1px solid ${T.inputBorder}`,
+    color: T.text,
+    fontSize: 13,
+    fontFamily: "'JetBrains Mono', monospace",
+    outline: 'none',
+    transition: 'border-color 0.15s',
+  }
+}
+
+function labelSt(T: ThemeConfig): React.CSSProperties {
+  return {
+    fontSize: 10,
+    color: T.textMuted,
+    textTransform: 'uppercase',
+    letterSpacing: '0.1em',
+    display: 'block',
+    marginBottom: 6,
+    fontWeight: 600,
+  }
+}
 
 // ─── Schedule data ────────────────────────────────────────────────────────────
 
@@ -101,6 +340,12 @@ const SCHEDULE: DayData[] = [
     duration: '1h 45m – 2h 15m',
     intensity: 'heavy',
     sections: [
+      {
+        name: 'Compound Opener',
+        exercises: [
+          { name: 'Weighted Pull-Ups', sets: '3', reps: '5–8', rest: '3 min' },
+        ],
+      },
       {
         name: 'Chest',
         exercises: [
@@ -384,42 +629,10 @@ function totalEx(day: DayData) {
   return day.sections.reduce((s, sec) => s + sec.exercises.length, 0)
 }
 
-// ─── Shared input style ────────────────────────────────────────────────────────
-
-const inputStyle: React.CSSProperties = {
-  width: '100%',
-  padding: '9px 12px',
-  borderRadius: 8,
-  background: 'rgba(255,255,255,0.04)',
-  border: '1px solid rgba(255,255,255,0.09)',
-  color: '#ede9e3',
-  fontSize: 13,
-  fontFamily: "'JetBrains Mono', monospace",
-  outline: 'none',
-  transition: 'border-color 0.15s',
-}
-
-const cardStyle: React.CSSProperties = {
-  background: 'rgba(255,255,255,0.025)',
-  border: '1px solid rgba(255,255,255,0.06)',
-  borderRadius: 14,
-  padding: '20px 22px',
-}
-
-const labelStyle: React.CSSProperties = {
-  fontSize: 10,
-  color: '#6b6966',
-  textTransform: 'uppercase',
-  letterSpacing: '0.1em',
-  display: 'block',
-  marginBottom: 6,
-  fontWeight: 600,
-}
-
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 
 function Dashboard() {
-  type Tab = 'schedule' | 'progress' | 'table' | 'profile'
+  type Tab = 'schedule' | 'progress' | 'table' | 'profile' | 'settings'
   const [tab, setTab] = useState<Tab>('schedule')
   const [mounted, setMounted] = useState(false)
 
@@ -458,6 +671,32 @@ function Dashboard() {
       endurance: 5,
     }),
   )
+  const [settings, setSettings] = useState<AppSettings>(() =>
+    ls('aw_settings', {
+      theme: 'dark' as ThemeName,
+      animations: true,
+      glassmorphism: false,
+      widgets: {
+        todayHero: true,
+        heatmap: true,
+        streak: true,
+        achievements: true,
+        deloadNote: true,
+      },
+    }),
+  )
+  const [streak, setStreak] = useState<StreakData>(() =>
+    ls('aw_streak', { current: 0, best: 0, lastDate: '' }),
+  )
+  const [achievements, setAchievements] = useState<AchievementData>(() =>
+    ls('aw_achievements', {
+      firstWorkout: false,
+      streak7: false,
+      streak30: false,
+      newPR: false,
+      sessions10: false,
+    }),
+  )
   const [newProg, setNewProg] = useState<ProgressEntry>({
     date: new Date().toISOString().split('T')[0],
     bodyweight: '',
@@ -479,6 +718,12 @@ function Dashboard() {
 
   const wk = weekKey()
   const todayI = todayIdx()
+  const T = THEMES[settings.theme]
+  const anim = settings.animations
+  const CS = (extra?: React.CSSProperties) =>
+    cardSt(T, settings.glassmorphism, extra)
+  const IS = () => inputSt(T)
+  const LS = () => labelSt(T)
 
   useEffect(() => setMounted(true), [])
   useEffect(() => ss('aw_profile', profile), [profile])
@@ -486,13 +731,64 @@ function Dashboard() {
   useEffect(() => ss('aw_progress', progress), [progress])
   useEffect(() => ss('aw_sessions', sessions), [sessions])
   useEffect(() => ss('aw_weakness', weakness), [weakness])
+  useEffect(() => ss('aw_settings', settings), [settings])
+  useEffect(() => ss('aw_streak', streak), [streak])
+  useEffect(() => ss('aw_achievements', achievements), [achievements])
+
+  // Apply theme CSS variables
+  useEffect(() => {
+    const root = document.documentElement.style
+    const bgFlat = T.bg.startsWith('linear') ? '#0d1117' : T.bg
+    root.setProperty('--bg-base', bgFlat)
+    root.setProperty('--bg-raised', bgFlat)
+    root.setProperty('--text-primary', T.text)
+    root.setProperty('--text-secondary', T.textSec)
+    root.setProperty('--border', T.border)
+    root.setProperty('--accent', T.accent)
+    document.body.style.background = bgFlat
+  }, [settings.theme, T])
+
+  // Check achievements
+  useEffect(() => {
+    const totalChecked = Object.values(completion).reduce(
+      (sum, day) => sum + Object.values(day).filter(Boolean).length,
+      0,
+    )
+    setAchievements((prev) => ({
+      ...prev,
+      firstWorkout: prev.firstWorkout || totalChecked > 0,
+      streak7: prev.streak7 || streak.current >= 7,
+      streak30: prev.streak30 || streak.current >= 30,
+      sessions10: prev.sessions10 || sessions.length >= 10,
+    }))
+  }, [streak.current, sessions.length, completion])
+
+  useEffect(() => {
+    if (progress.length >= 2) {
+      setAchievements((prev) => ({ ...prev, newPR: true }))
+    }
+  }, [progress.length])
+
+  function updateStreak() {
+    const today = new Date().toISOString().split('T')[0]
+    setStreak((prev) => {
+      if (prev.lastDate === today) return prev
+      const yesterday = new Date(Date.now() - 86400000)
+        .toISOString()
+        .split('T')[0]
+      const cur = prev.lastDate === yesterday ? prev.current + 1 : 1
+      return { current: cur, best: Math.max(prev.best, cur), lastDate: today }
+    })
+  }
 
   function toggleEx(dayIdx: number, exKey: string) {
     const dk = `${wk}_${dayIdx}`
+    const wasChecked = !!completion[dk]?.[exKey]
     setCompletion((prev) => ({
       ...prev,
       [dk]: { ...prev[dk], [exKey]: !prev[dk]?.[exKey] },
     }))
+    if (!wasChecked) updateStreak()
   }
 
   function dayComp(dayIdx: number) {
@@ -550,12 +846,12 @@ function Dashboard() {
     plugins: { legend: { display: false } },
     scales: {
       x: {
-        grid: { color: 'rgba(255,255,255,0.04)' },
-        ticks: { color: '#4a4846', font: { size: 10 } },
+        grid: { color: T.border },
+        ticks: { color: T.textMuted, font: { size: 10 } },
       },
       y: {
-        grid: { color: 'rgba(255,255,255,0.04)' },
-        ticks: { color: '#4a4846', font: { size: 10 } },
+        grid: { color: T.border },
+        ticks: { color: T.textMuted, font: { size: 10 } },
         beginAtZero: false,
       },
     },
@@ -581,17 +877,17 @@ function Dashboard() {
           weakness.armIntegrity,
           weakness.endurance,
         ],
-        borderColor: '#c8a84b',
-        backgroundColor: 'rgba(200,168,75,0.12)',
-        pointBackgroundColor: '#c8a84b',
+        borderColor: T.accent,
+        backgroundColor: T.accent + '1e',
+        pointBackgroundColor: T.accent,
         borderWidth: 2,
       },
       {
         label: 'Target',
         data: [10, 10, 10, 10, 10, 10],
-        borderColor: 'rgba(255,255,255,0.08)',
-        backgroundColor: 'rgba(255,255,255,0.02)',
-        pointBackgroundColor: 'rgba(255,255,255,0.15)',
+        borderColor: T.border,
+        backgroundColor: T.surface,
+        pointBackgroundColor: T.textMuted,
         pointRadius: 2,
         borderWidth: 1,
       },
@@ -605,11 +901,11 @@ function Dashboard() {
       r: {
         min: 0,
         max: 10,
-        grid: { color: 'rgba(255,255,255,0.07)' },
-        angleLines: { color: 'rgba(255,255,255,0.07)' },
+        grid: { color: T.border },
+        angleLines: { color: T.border },
         ticks: { display: false },
         pointLabels: {
-          color: '#6b6966',
+          color: T.textMuted,
           font: { size: 11 },
         },
       },
@@ -621,6 +917,7 @@ function Dashboard() {
     { id: 'progress', label: 'Progress' },
     { id: 'table', label: 'Table' },
     { id: 'profile', label: 'Profile' },
+    { id: 'settings', label: '⚙ Settings' },
   ]
 
   const weaknessFields: {
@@ -628,12 +925,12 @@ function Dashboard() {
     label: string
     color: string
   }[] = [
-    { key: 'supination', label: 'Supination', color: '#e05252' },
-    { key: 'sidePressure', label: 'Side Pressure', color: '#e05252' },
-    { key: 'backPressure', label: 'Back Pressure', color: '#c8a84b' },
-    { key: 'fingerContainment', label: 'Finger Containment', color: '#c8a84b' },
-    { key: 'armIntegrity', label: 'Arm Integrity', color: '#e05252' },
-    { key: 'endurance', label: 'Endurance', color: '#c8a84b' },
+    { key: 'supination', label: 'Supination', color: T.red },
+    { key: 'sidePressure', label: 'Side Pressure', color: T.red },
+    { key: 'backPressure', label: 'Back Pressure', color: T.accent },
+    { key: 'fingerContainment', label: 'Finger Containment', color: T.accent },
+    { key: 'armIntegrity', label: 'Arm Integrity', color: T.red },
+    { key: 'endurance', label: 'Endurance', color: T.accent },
   ]
 
   const progFields: {
@@ -678,13 +975,16 @@ function Dashboard() {
     { key: 'style', label: 'AW Style', type: 'text' },
   ]
 
+  const earnedCount = Object.values(achievements).filter(Boolean).length
+
   return (
     <div
       style={{
         minHeight: '100vh',
-        background: '#08090a',
-        color: '#ede9e3',
+        background: T.bg,
+        color: T.text,
         fontFamily: "system-ui, -apple-system, 'Helvetica Neue', sans-serif",
+        transition: anim ? 'background 0.4s, color 0.3s' : 'none',
       }}
     >
       {/* ─── Header ─── */}
@@ -693,9 +993,10 @@ function Dashboard() {
           position: 'sticky',
           top: 0,
           zIndex: 100,
-          background: 'rgba(8,9,10,0.94)',
+          background: T.headerBg,
           backdropFilter: 'blur(16px)',
-          borderBottom: '1px solid rgba(255,255,255,0.06)',
+          WebkitBackdropFilter: 'blur(16px)',
+          borderBottom: `1px solid ${T.border}`,
           padding: '14px 24px',
           display: 'flex',
           alignItems: 'center',
@@ -710,7 +1011,11 @@ function Dashboard() {
               fontWeight: 800,
               fontSize: 17,
               letterSpacing: '-0.4px',
-              color: '#ede9e3',
+              color: T.text,
+              background: `linear-gradient(90deg, ${T.text}, ${T.accent})`,
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text',
             }}
           >
             {profile.name || 'AW Training Hub'}
@@ -718,7 +1023,7 @@ function Dashboard() {
           <div
             style={{
               fontSize: 10,
-              color: '#3a3836',
+              color: T.textDim,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               marginTop: 2,
@@ -727,17 +1032,37 @@ function Dashboard() {
             Training Hub
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+          {settings.widgets.streak && streak.current > 0 && (
+            <div
+              style={{
+                padding: '5px 10px',
+                borderRadius: 7,
+                background: `${T.accent}18`,
+                border: `1px solid ${T.accent}44`,
+                color: T.accent,
+                fontFamily: "'JetBrains Mono', monospace",
+                fontSize: 12,
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: 4,
+                animation: anim && streak.current >= 7 ? 'streakGlow 2s ease-in-out infinite' : 'none',
+              }}
+            >
+              🔥 {streak.current}
+            </div>
+          )}
           <div
             style={{
               padding: '5px 12px',
               borderRadius: 7,
               background:
                 adherence > 70
-                  ? 'rgba(82,183,136,0.12)'
-                  : 'rgba(200,168,75,0.12)',
-              border: `1px solid ${adherence > 70 ? 'rgba(82,183,136,0.25)' : 'rgba(200,168,75,0.25)'}`,
-              color: adherence > 70 ? '#52b788' : '#c8a84b',
+                  ? `${T.green}1e`
+                  : `${T.accent}1e`,
+              border: `1px solid ${adherence > 70 ? T.green + '40' : T.accent + '40'}`,
+              color: adherence > 70 ? T.green : T.accent,
               fontFamily: "'JetBrains Mono', monospace",
               fontSize: 12,
               fontWeight: 600,
@@ -754,8 +1079,9 @@ function Dashboard() {
           display: 'flex',
           gap: 2,
           padding: '10px 20px',
-          borderBottom: '1px solid rgba(255,255,255,0.04)',
+          borderBottom: `1px solid ${T.border}`,
           overflowX: 'auto',
+          scrollbarWidth: 'none',
         }}
       >
         {tabs.map((t) => (
@@ -767,18 +1093,18 @@ function Dashboard() {
               borderRadius: 8,
               border:
                 tab === t.id
-                  ? '1px solid rgba(200,168,75,0.3)'
+                  ? `1px solid ${T.accent}4d`
                   : '1px solid transparent',
               cursor: 'pointer',
               fontSize: 12,
               fontWeight: 600,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              transition: 'all 0.15s',
+              transition: anim ? 'all 0.15s' : 'none',
               whiteSpace: 'nowrap',
               background:
-                tab === t.id ? 'rgba(200,168,75,0.12)' : 'transparent',
-              color: tab === t.id ? '#c8a84b' : '#4a4846',
+                tab === t.id ? `${T.accent}1e` : 'transparent',
+              color: tab === t.id ? T.accent : T.textMuted,
               fontFamily:
                 "system-ui, -apple-system, 'Helvetica Neue', sans-serif",
             }}
@@ -792,107 +1118,252 @@ function Dashboard() {
       <main
         style={{ maxWidth: 1120, margin: '0 auto', padding: '24px 16px 60px' }}
       >
+
         {/* ══════════════════════════════════════════
             SCHEDULE TAB
         ══════════════════════════════════════════ */}
         {tab === 'schedule' && (
-          <div>
+          <div className="tab-content">
             {/* Today hero */}
-            <div
-              style={{
-                background: 'rgba(200,168,75,0.05)',
-                border: '1px solid rgba(200,168,75,0.16)',
-                borderRadius: 16,
-                padding: '22px 26px',
-                marginBottom: 24,
-              }}
-            >
+            {settings.widgets.todayHero && (
+              <div
+                style={{
+                  background: `linear-gradient(135deg, ${T.accent}0d 0%, ${T.accent}05 100%)`,
+                  border: `1px solid ${T.accent}28`,
+                  borderRadius: 18,
+                  padding: '22px 26px',
+                  marginBottom: 16,
+                  position: 'relative',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    position: 'absolute',
+                    top: -40,
+                    right: -40,
+                    width: 140,
+                    height: 140,
+                    borderRadius: '50%',
+                    background: `radial-gradient(circle, ${T.accent}0a 0%, transparent 70%)`,
+                    pointerEvents: 'none',
+                  }}
+                />
+                <div
+                  style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'flex-start',
+                    gap: 16,
+                    flexWrap: 'wrap',
+                  }}
+                >
+                  <div>
+                    <div
+                      style={{
+                        fontSize: 10,
+                        color: T.textMuted,
+                        letterSpacing: '0.14em',
+                        textTransform: 'uppercase',
+                        marginBottom: 8,
+                      }}
+                    >
+                      Today — {today.day}
+                    </div>
+                    <div
+                      style={{
+                        fontFamily: "'Syne', sans-serif",
+                        fontWeight: 700,
+                        fontSize: 24,
+                        letterSpacing: '-0.5px',
+                        color: T.text,
+                      }}
+                    >
+                      {today.label}
+                    </div>
+                    <div style={{ fontSize: 13, color: T.textSec, marginTop: 5 }}>
+                      {today.duration}
+                    </div>
+                  </div>
+                  <div style={{ textAlign: 'right' }}>
+                    <div
+                      style={{
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontSize: 36,
+                        fontWeight: 600,
+                        color: todayComp.pct > 0 ? T.accent : T.textDim,
+                        lineHeight: 1,
+                        transition: anim ? 'color 0.3s' : 'none',
+                      }}
+                    >
+                      {todayComp.checked}
+                      <span style={{ fontSize: 18, color: T.textDim }}>
+                        /{todayComp.total}
+                      </span>
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 10,
+                        color: T.textMuted,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.08em',
+                        marginTop: 4,
+                      }}
+                    >
+                      exercises done
+                    </div>
+                  </div>
+                </div>
+                {todayComp.total > 0 && (
+                  <div
+                    style={{
+                      marginTop: 18,
+                      height: 4,
+                      background: T.border,
+                      borderRadius: 3,
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <div
+                      style={{
+                        height: '100%',
+                        width: `${todayComp.pct}%`,
+                        background: `linear-gradient(90deg, ${T.accent}, ${T.accent}cc)`,
+                        borderRadius: 3,
+                        transition: anim ? 'width 0.6s cubic-bezier(0.4,0,0.2,1)' : 'none',
+                        boxShadow: `0 0 8px ${T.accent}60`,
+                      }}
+                    />
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Weekly Heatmap */}
+            {settings.widgets.heatmap && (
+              <div
+                style={{
+                  ...CS({ padding: '16px 20px', marginBottom: 16 }),
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: 10,
+                    color: T.textMuted,
+                    letterSpacing: '0.12em',
+                    textTransform: 'uppercase',
+                    fontWeight: 600,
+                    marginBottom: 12,
+                  }}
+                >
+                  Weekly Consistency
+                </div>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(7, 1fr)',
+                    gap: 5,
+                  }}
+                >
+                  {SCHEDULE.map((day, idx) => {
+                    const comp = dayComp(idx)
+                    const isToday = idx === todayI
+                    let barBg = T.surfaceAlt
+                    let barBorder = T.border
+                    if (day.intensity === 'rest') {
+                      barBg = T.surfaceAlt
+                    } else if (comp.pct >= 80) {
+                      barBg = `${T.green}3a`
+                      barBorder = `${T.green}66`
+                    } else if (comp.pct >= 40) {
+                      barBg = `${T.accent}2a`
+                      barBorder = `${T.accent}55`
+                    } else if (comp.pct > 0) {
+                      barBg = `${T.accent}14`
+                      barBorder = `${T.accent}33`
+                    }
+                    return (
+                      <div key={day.short} style={{ textAlign: 'center' }}>
+                        <div
+                          style={{
+                            height: 36,
+                            borderRadius: 7,
+                            background: barBg,
+                            border: `1px solid ${isToday ? T.accent : barBorder}`,
+                            position: 'relative',
+                            overflow: 'hidden',
+                            transition: anim ? 'background 0.4s, border-color 0.3s' : 'none',
+                            boxShadow: isToday ? `0 0 0 1px ${T.accent}40` : 'none',
+                          }}
+                          title={`${day.day}: ${comp.checked}/${comp.total}`}
+                        >
+                          {comp.pct > 0 && (
+                            <div
+                              style={{
+                                position: 'absolute',
+                                bottom: 0,
+                                left: 0,
+                                right: 0,
+                                height: `${comp.pct}%`,
+                                background:
+                                  comp.pct >= 80
+                                    ? `${T.green}55`
+                                    : `${T.accent}44`,
+                                transition: anim ? 'height 0.6s cubic-bezier(0.4,0,0.2,1)' : 'none',
+                              }}
+                            />
+                          )}
+                        </div>
+                        <div
+                          style={{
+                            fontSize: 8,
+                            color: isToday ? T.accent : T.textMuted,
+                            marginTop: 4,
+                            fontWeight: isToday ? 700 : 400,
+                            letterSpacing: '0.05em',
+                          }}
+                        >
+                          {day.short}
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* Achievements quick bar */}
+            {settings.widgets.achievements && earnedCount > 0 && (
               <div
                 style={{
                   display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'flex-start',
-                  gap: 16,
+                  gap: 8,
+                  marginBottom: 16,
                   flexWrap: 'wrap',
                 }}
               >
-                <div>
+                {BADGE_DEFS.filter((b) => achievements[b.key]).map((b) => (
                   <div
+                    key={b.key}
+                    title={b.desc}
                     style={{
-                      fontSize: 10,
-                      color: '#4a4846',
-                      letterSpacing: '0.14em',
-                      textTransform: 'uppercase',
-                      marginBottom: 8,
-                    }}
-                  >
-                    Today — {today.day}
-                  </div>
-                  <div
-                    style={{
-                      fontFamily: "'Syne', sans-serif",
-                      fontWeight: 700,
-                      fontSize: 24,
-                      letterSpacing: '-0.5px',
-                    }}
-                  >
-                    {today.label}
-                  </div>
-                  <div style={{ fontSize: 13, color: '#6b6966', marginTop: 5 }}>
-                    {today.duration}
-                  </div>
-                </div>
-                <div style={{ textAlign: 'right' }}>
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 36,
+                      padding: '5px 10px',
+                      borderRadius: 7,
+                      background: `${T.accent}12`,
+                      border: `1px solid ${T.accent}30`,
+                      fontSize: 12,
+                      color: T.accent,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: 5,
                       fontWeight: 600,
-                      color: todayComp.pct > 0 ? '#c8a84b' : '#2a2a2a',
-                      lineHeight: 1,
                     }}
                   >
-                    {todayComp.checked}
-                    <span style={{ fontSize: 18, color: '#3a3836' }}>
-                      /{todayComp.total}
-                    </span>
+                    {b.icon} {b.label}
                   </div>
-                  <div
-                    style={{
-                      fontSize: 10,
-                      color: '#4a4846',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                      marginTop: 4,
-                    }}
-                  >
-                    exercises done
-                  </div>
-                </div>
+                ))}
               </div>
-              {todayComp.total > 0 && (
-                <div
-                  style={{
-                    marginTop: 18,
-                    height: 3,
-                    background: 'rgba(255,255,255,0.05)',
-                    borderRadius: 2,
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      height: '100%',
-                      width: `${todayComp.pct}%`,
-                      background:
-                        'linear-gradient(90deg, #c8a84b, #e8c875)',
-                      borderRadius: 2,
-                      transition: 'width 0.5s ease',
-                    }}
-                  />
-                </div>
-              )}
-            </div>
+            )}
 
             {/* Week grid */}
             <div
@@ -912,13 +1383,14 @@ function Dashboard() {
                     key={day.day}
                     style={{
                       background: isToday
-                        ? 'rgba(200,168,75,0.04)'
-                        : 'rgba(255,255,255,0.022)',
-                      border: `1px solid ${isToday ? 'rgba(200,168,75,0.18)' : 'rgba(255,255,255,0.06)'}`,
+                        ? `${T.accent}07`
+                        : T.surface,
+                      border: `1px solid ${isToday ? T.accent + '2e' : T.border}`,
                       borderRadius: 14,
                       overflow: 'hidden',
-                      transition: 'border-color 0.2s',
+                      transition: anim ? 'border-color 0.2s, transform 0.2s, box-shadow 0.2s' : 'none',
                     }}
+                    className="card-hover"
                   >
                     {/* Card header */}
                     <div
@@ -952,7 +1424,7 @@ function Dashboard() {
                               fontFamily: "'JetBrains Mono', monospace",
                               fontSize: 10,
                               fontWeight: 600,
-                              color: '#3a3836',
+                              color: T.textDim,
                               letterSpacing: '0.12em',
                             }}
                           >
@@ -977,8 +1449,8 @@ function Dashboard() {
                                 fontSize: 9,
                                 padding: '2px 6px',
                                 borderRadius: 4,
-                                background: 'rgba(200,168,75,0.18)',
-                                color: '#c8a84b',
+                                background: `${T.accent}28`,
+                                color: T.accent,
                                 letterSpacing: '0.07em',
                                 fontWeight: 700,
                               }}
@@ -996,6 +1468,7 @@ function Dashboard() {
                             whiteSpace: 'nowrap',
                             overflow: 'hidden',
                             textOverflow: 'ellipsis',
+                            color: T.text,
                           }}
                         >
                           {day.label}
@@ -1003,7 +1476,7 @@ function Dashboard() {
                         <div
                           style={{
                             fontSize: 11,
-                            color: '#4a4846',
+                            color: T.textMuted,
                             marginTop: 2,
                           }}
                         >
@@ -1024,7 +1497,7 @@ function Dashboard() {
                             style={{
                               fontFamily: "'JetBrains Mono', monospace",
                               fontSize: 12,
-                              color: comp.pct > 0 ? '#c8a84b' : '#3a3836',
+                              color: comp.pct > 0 ? T.accent : T.textDim,
                             }}
                           >
                             {comp.checked}/{comp.total}
@@ -1032,10 +1505,10 @@ function Dashboard() {
                         )}
                         <div
                           style={{
-                            color: '#3a3836',
+                            color: T.textMuted,
                             fontSize: 10,
                             transform: isExp ? 'rotate(180deg)' : 'none',
-                            transition: 'transform 0.2s',
+                            transition: anim ? 'transform 0.2s' : 'none',
                           }}
                         >
                           ▼
@@ -1048,15 +1521,17 @@ function Dashboard() {
                       <div
                         style={{
                           height: 2,
-                          background: 'rgba(255,255,255,0.04)',
+                          background: T.border,
                         }}
                       >
                         <div
                           style={{
                             height: '100%',
                             width: `${comp.pct}%`,
-                            background: '#c8a84b',
-                            transition: 'width 0.4s ease',
+                            background: comp.pct >= 80
+                              ? `linear-gradient(90deg, ${T.green}, ${T.green}cc)`
+                              : T.accent,
+                            transition: anim ? 'width 0.5s cubic-bezier(0.4,0,0.2,1)' : 'none',
                           }}
                         />
                       </div>
@@ -1067,15 +1542,16 @@ function Dashboard() {
                       <div
                         style={{
                           padding: '14px 18px 18px',
-                          borderTop: '1px solid rgba(255,255,255,0.05)',
+                          borderTop: `1px solid ${T.border}`,
                         }}
+                        className={anim ? 'fade-in' : ''}
                       >
                         {day.sections.map((sec) => (
                           <div key={sec.name} style={{ marginBottom: 18 }}>
                             <div
                               style={{
                                 fontSize: 9,
-                                color: '#6b6966',
+                                color: T.textSec,
                                 textTransform: 'uppercase',
                                 letterSpacing: '0.14em',
                                 fontWeight: 700,
@@ -1101,10 +1577,10 @@ function Dashboard() {
                                     borderRadius: 8,
                                     cursor: 'pointer',
                                     background: done
-                                      ? 'rgba(82,183,136,0.07)'
-                                      : 'rgba(255,255,255,0.02)',
-                                    border: `1px solid ${done ? 'rgba(82,183,136,0.15)' : 'transparent'}`,
-                                    transition: 'all 0.15s',
+                                      ? `${T.green}0e`
+                                      : T.surfaceAlt,
+                                    border: `1px solid ${done ? T.green + '25' : 'transparent'}`,
+                                    transition: anim ? 'all 0.15s' : 'none',
                                     gap: 8,
                                   }}
                                 >
@@ -1122,14 +1598,15 @@ function Dashboard() {
                                         height: 14,
                                         borderRadius: 3,
                                         flexShrink: 0,
-                                        border: `1.5px solid ${done ? '#52b788' : 'rgba(255,255,255,0.14)'}`,
+                                        border: `1.5px solid ${done ? T.green : T.border}`,
                                         background: done
-                                          ? '#52b788'
+                                          ? T.green
                                           : 'transparent',
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        transition: 'all 0.15s',
+                                        transition: anim ? 'all 0.15s' : 'none',
+                                        animation: done && anim ? 'checkPop 0.2s ease' : 'none',
                                       }}
                                     >
                                       {done && (
@@ -1149,11 +1626,11 @@ function Dashboard() {
                                       <span
                                         style={{
                                           fontSize: 13,
-                                          color: done ? '#3a3836' : '#ede9e3',
+                                          color: done ? T.textMuted : T.text,
                                           textDecoration: done
                                             ? 'line-through'
                                             : 'none',
-                                          transition: 'all 0.15s',
+                                          transition: anim ? 'all 0.15s' : 'none',
                                         }}
                                       >
                                         {ex.name}
@@ -1163,7 +1640,7 @@ function Dashboard() {
                                           style={{
                                             fontSize: 9,
                                             marginLeft: 6,
-                                            color: '#c8a84b',
+                                            color: T.accent,
                                             fontWeight: 700,
                                             letterSpacing: '0.06em',
                                           }}
@@ -1186,7 +1663,7 @@ function Dashboard() {
                                         fontFamily:
                                           "'JetBrains Mono', monospace",
                                         fontSize: 11,
-                                        color: '#6b6966',
+                                        color: T.textSec,
                                         whiteSpace: 'nowrap',
                                       }}
                                     >
@@ -1195,7 +1672,7 @@ function Dashboard() {
                                     <span
                                       style={{
                                         fontSize: 10,
-                                        color: '#3a3836',
+                                        color: T.textDim,
                                         whiteSpace: 'nowrap',
                                       }}
                                     >
@@ -1214,7 +1691,7 @@ function Dashboard() {
                       <div
                         style={{
                           padding: '28px 18px',
-                          borderTop: '1px solid rgba(255,255,255,0.05)',
+                          borderTop: `1px solid ${T.border}`,
                           textAlign: 'center',
                         }}
                       >
@@ -1222,19 +1699,19 @@ function Dashboard() {
                           style={{
                             fontFamily: "'JetBrains Mono', monospace",
                             fontSize: 28,
-                            color: '#2a2a2a',
+                            color: T.textDim,
                             marginBottom: 10,
                           }}
                         >
                           — —
                         </div>
-                        <div style={{ fontSize: 13, color: '#4a4846' }}>
+                        <div style={{ fontSize: 13, color: T.textMuted }}>
                           No lifting. No armwrestling.
                         </div>
                         <div
                           style={{
                             fontSize: 11,
-                            color: '#3a3836',
+                            color: T.textDim,
                             marginTop: 5,
                           }}
                         >
@@ -1248,23 +1725,25 @@ function Dashboard() {
             </div>
 
             {/* Deload note */}
-            <div
-              style={{
-                marginTop: 20,
-                padding: '13px 18px',
-                borderRadius: 10,
-                background: 'rgba(91,141,238,0.05)',
-                border: '1px solid rgba(91,141,238,0.12)',
-                fontSize: 12,
-                color: '#6b6966',
-                lineHeight: 1.7,
-              }}
-            >
-              <span style={{ color: '#5b8dee', fontWeight: 600 }}>
-                Deload every 5th week:
-              </span>{' '}
-              Reduce weight 20–30%, volume 30–40%. Still train every session.
-            </div>
+            {settings.widgets.deloadNote && (
+              <div
+                style={{
+                  marginTop: 20,
+                  padding: '13px 18px',
+                  borderRadius: 10,
+                  background: `${T.blue}0d`,
+                  border: `1px solid ${T.blue}1e`,
+                  fontSize: 12,
+                  color: T.textSec,
+                  lineHeight: 1.7,
+                }}
+              >
+                <span style={{ color: T.blue, fontWeight: 600 }}>
+                  Deload every 5th week:
+                </span>{' '}
+                Reduce weight 20–30%, volume 30–40%. Still train every session.
+              </div>
+            )}
           </div>
         )}
 
@@ -1272,7 +1751,7 @@ function Dashboard() {
             PROGRESS TAB
         ══════════════════════════════════════════ */}
         {tab === 'progress' && (
-          <div>
+          <div className="tab-content">
             {/* Latest stats row */}
             {progress.length > 0 &&
               (() => {
@@ -1284,37 +1763,37 @@ function Dashboard() {
                     label: 'Bodyweight',
                     val: last.bodyweight,
                     unit: 'kg',
-                    color: '#c8a84b',
+                    color: T.accent,
                   },
                   {
                     label: 'Bench',
                     val: last.bench,
                     unit: 'kg',
-                    color: '#c8a84b',
+                    color: T.accent,
                   },
                   {
                     label: 'Pullup Max',
                     val: last.pullupReps,
                     unit: 'reps',
-                    color: '#52b788',
+                    color: T.green,
                   },
                   {
                     label: '+Pullup',
                     val: last.weightedPullup,
                     unit: 'kg',
-                    color: '#52b788',
+                    color: T.green,
                   },
                   {
                     label: 'Hammer',
                     val: last.hammerCurl,
                     unit: 'kg',
-                    color: '#5b8dee',
+                    color: T.blue,
                   },
                   {
                     label: 'Cheat Curl',
                     val: last.cheatCurl,
                     unit: 'kg',
-                    color: '#5b8dee',
+                    color: T.blue,
                   },
                   {
                     label: 'Wrist Curl',
@@ -1338,15 +1817,13 @@ function Dashboard() {
                       .map((s) => (
                         <div
                           key={s.label}
-                          style={{
-                            ...cardStyle,
-                            padding: '14px 16px',
-                          }}
+                          style={CS({ padding: '14px 16px' })}
+                          className="card-hover"
                         >
                           <div
                             style={{
                               fontSize: 9,
-                              color: '#4a4846',
+                              color: T.textMuted,
                               textTransform: 'uppercase',
                               letterSpacing: '0.1em',
                               marginBottom: 7,
@@ -1369,7 +1846,7 @@ function Dashboard() {
                           <div
                             style={{
                               fontSize: 10,
-                              color: '#3a3836',
+                              color: T.textDim,
                               marginTop: 4,
                             }}
                           >
@@ -1382,13 +1859,14 @@ function Dashboard() {
               })()}
 
             {/* Log form */}
-            <div style={{ ...cardStyle, marginBottom: 26 }}>
+            <div style={{ ...CS(), marginBottom: 26 }}>
               <div
                 style={{
                   fontFamily: "'Syne', sans-serif",
                   fontWeight: 700,
                   fontSize: 16,
                   marginBottom: 18,
+                  color: T.text,
                 }}
               >
                 Log Entry
@@ -1402,7 +1880,7 @@ function Dashboard() {
               >
                 {progFields.map((f) => (
                   <div key={f.key}>
-                    <label style={labelStyle}>{f.label}</label>
+                    <label style={LS()}>{f.label}</label>
                     <input
                       type={f.type}
                       value={newProg[f.key]}
@@ -1412,7 +1890,7 @@ function Dashboard() {
                           [f.key]: e.target.value,
                         }))
                       }
-                      style={inputStyle}
+                      style={IS()}
                     />
                   </div>
                 ))}
@@ -1445,18 +1923,19 @@ function Dashboard() {
                     borderRadius: 8,
                     border: 'none',
                     cursor: 'pointer',
-                    background: '#c8a84b',
+                    background: T.accent,
                     color: '#0a0a0a',
                     fontWeight: 700,
                     fontSize: 12,
                     letterSpacing: '0.07em',
                     textTransform: 'uppercase',
+                    transition: anim ? 'transform 0.1s, opacity 0.15s' : 'none',
                   }}
                 >
                   Save Entry
                 </button>
                 {progress.length > 0 && (
-                  <span style={{ fontSize: 11, color: '#4a4846' }}>
+                  <span style={{ fontSize: 11, color: T.textMuted }}>
                     {progress.length} entr{progress.length === 1 ? 'y' : 'ies'} logged
                   </span>
                 )}
@@ -1477,27 +1956,27 @@ function Dashboard() {
                     {
                       field: 'bodyweight' as keyof ProgressEntry,
                       label: 'Bodyweight',
-                      color: '#c8a84b',
+                      color: T.accent,
                     },
                     {
                       field: 'bench' as keyof ProgressEntry,
                       label: 'Bench PR',
-                      color: '#c8a84b',
+                      color: T.accent,
                     },
                     {
                       field: 'pullupReps' as keyof ProgressEntry,
                       label: 'Pullup Max',
-                      color: '#52b788',
+                      color: T.green,
                     },
                     {
                       field: 'weightedPullup' as keyof ProgressEntry,
                       label: 'Weighted Pullup',
-                      color: '#52b788',
+                      color: T.green,
                     },
                     {
                       field: 'hammerCurl' as keyof ProgressEntry,
                       label: 'Hammer Curl',
-                      color: '#5b8dee',
+                      color: T.blue,
                     },
                     {
                       field: 'wristCurl' as keyof ProgressEntry,
@@ -1508,15 +1987,13 @@ function Dashboard() {
                 ).map((c) => (
                   <div
                     key={c.field}
-                    style={{
-                      ...cardStyle,
-                      padding: '18px 20px',
-                    }}
+                    style={CS({ padding: '18px 20px' })}
+                    className="card-hover"
                   >
                     <div
                       style={{
                         fontSize: 11,
-                        color: '#6b6966',
+                        color: T.textSec,
                         textTransform: 'uppercase',
                         letterSpacing: '0.1em',
                         marginBottom: 14,
@@ -1538,10 +2015,10 @@ function Dashboard() {
                   style={{
                     textAlign: 'center',
                     padding: '50px 20px',
-                    background: 'rgba(255,255,255,0.015)',
-                    border: '1px solid rgba(255,255,255,0.04)',
+                    background: T.surfaceAlt,
+                    border: `1px solid ${T.border}`,
                     borderRadius: 14,
-                    color: '#3a3836',
+                    color: T.textDim,
                   }}
                 >
                   <div
@@ -1553,7 +2030,7 @@ function Dashboard() {
                   >
                     —
                   </div>
-                  <div style={{ fontSize: 13, color: '#4a4846', marginBottom: 6 }}>
+                  <div style={{ fontSize: 13, color: T.textMuted, marginBottom: 6 }}>
                     Log 2+ entries to see progress charts
                   </div>
                   <div style={{ fontSize: 11 }}>
@@ -1569,7 +2046,7 @@ function Dashboard() {
             TABLE TAB
         ══════════════════════════════════════════ */}
         {tab === 'table' && (
-          <div>
+          <div className="tab-content">
             <div
               style={{
                 display: 'grid',
@@ -1580,13 +2057,14 @@ function Dashboard() {
             >
               {/* Radar */}
               {mounted && (
-                <div style={cardStyle}>
+                <div style={CS()}>
                   <div
                     style={{
                       fontFamily: "'Syne', sans-serif",
                       fontWeight: 700,
                       fontSize: 15,
                       marginBottom: 4,
+                      color: T.text,
                     }}
                   >
                     AW Strength Profile
@@ -1594,7 +2072,7 @@ function Dashboard() {
                   <div
                     style={{
                       fontSize: 11,
-                      color: '#4a4846',
+                      color: T.textMuted,
                       marginBottom: 16,
                     }}
                   >
@@ -1605,13 +2083,14 @@ function Dashboard() {
               )}
 
               {/* Weakness sliders */}
-              <div style={cardStyle}>
+              <div style={CS()}>
                 <div
                   style={{
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: 15,
                     marginBottom: 18,
+                    color: T.text,
                   }}
                 >
                   Rate Your Areas
@@ -1625,7 +2104,7 @@ function Dashboard() {
                         marginBottom: 7,
                       }}
                     >
-                      <span style={{ fontSize: 12, color: '#8c8986' }}>
+                      <span style={{ fontSize: 12, color: T.textSec }}>
                         {w.label}
                       </span>
                       <span
@@ -1659,7 +2138,7 @@ function Dashboard() {
                     <div
                       style={{
                         height: 2,
-                        background: 'rgba(255,255,255,0.05)',
+                        background: T.border,
                         borderRadius: 2,
                         marginTop: 5,
                         overflow: 'hidden',
@@ -1671,7 +2150,7 @@ function Dashboard() {
                           width: `${weakness[w.key] * 10}%`,
                           background: w.color + '88',
                           borderRadius: 2,
-                          transition: 'width 0.2s',
+                          transition: anim ? 'width 0.2s' : 'none',
                         }}
                       />
                     </div>
@@ -1681,13 +2160,14 @@ function Dashboard() {
             </div>
 
             {/* Session log form */}
-            <div style={{ ...cardStyle, marginBottom: 20 }}>
+            <div style={{ ...CS(), marginBottom: 20 }}>
               <div
                 style={{
                   fontFamily: "'Syne', sans-serif",
                   fontWeight: 700,
                   fontSize: 16,
                   marginBottom: 18,
+                  color: T.text,
                 }}
               >
                 Log Table Session
@@ -1701,7 +2181,7 @@ function Dashboard() {
               >
                 {sessFields.map((f) => (
                   <div key={f.key}>
-                    <label style={labelStyle}>{f.label}</label>
+                    <label style={LS()}>{f.label}</label>
                     <input
                       type={f.type}
                       value={newSess[f.key]}
@@ -1711,13 +2191,13 @@ function Dashboard() {
                           [f.key]: e.target.value,
                         }))
                       }
-                      style={inputStyle}
+                      style={IS()}
                     />
                   </div>
                 ))}
               </div>
               <div style={{ marginTop: 14 }}>
-                <label style={labelStyle}>Session Notes</label>
+                <label style={LS()}>Session Notes</label>
                 <textarea
                   value={newSess.notes}
                   onChange={(e) =>
@@ -1726,7 +2206,7 @@ function Dashboard() {
                   rows={3}
                   placeholder="What worked? Positions that felt strong. Areas to drill next session..."
                   style={{
-                    ...inputStyle,
+                    ...IS(),
                     resize: 'vertical',
                     lineHeight: 1.6,
                     fontFamily:
@@ -1753,12 +2233,13 @@ function Dashboard() {
                   borderRadius: 8,
                   border: 'none',
                   cursor: 'pointer',
-                  background: '#c8a84b',
+                  background: T.accent,
                   color: '#0a0a0a',
                   fontWeight: 700,
                   fontSize: 12,
                   letterSpacing: '0.07em',
                   textTransform: 'uppercase',
+                  transition: anim ? 'transform 0.1s, opacity 0.15s' : 'none',
                 }}
               >
                 Log Session
@@ -1771,7 +2252,7 @@ function Dashboard() {
                 <div
                   style={{
                     fontSize: 10,
-                    color: '#4a4846',
+                    color: T.textMuted,
                     textTransform: 'uppercase',
                     letterSpacing: '0.12em',
                     marginBottom: 12,
@@ -1783,13 +2264,11 @@ function Dashboard() {
                 {sessions.map((s, i) => (
                   <div
                     key={i}
-                    style={{
-                      background: 'rgba(255,255,255,0.018)',
-                      border: '1px solid rgba(255,255,255,0.05)',
-                      borderRadius: 12,
+                    style={CS({
                       padding: '14px 18px',
                       marginBottom: 10,
-                    }}
+                      borderRadius: 12,
+                    })}
                   >
                     <div
                       style={{
@@ -1805,7 +2284,7 @@ function Dashboard() {
                         style={{
                           fontFamily: "'JetBrains Mono', monospace",
                           fontSize: 13,
-                          color: '#c8a84b',
+                          color: T.accent,
                           fontWeight: 600,
                         }}
                       >
@@ -1815,17 +2294,17 @@ function Dashboard() {
                         style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}
                       >
                         {s.hardRounds && (
-                          <span style={{ fontSize: 12, color: '#6b6966' }}>
+                          <span style={{ fontSize: 12, color: T.textSec }}>
                             {s.hardRounds} rounds
                           </span>
                         )}
                         {s.wins && (
-                          <span style={{ fontSize: 12, color: '#52b788' }}>
+                          <span style={{ fontSize: 12, color: T.green }}>
                             W: {s.wins}
                           </span>
                         )}
                         {s.losses && (
-                          <span style={{ fontSize: 12, color: '#e05252' }}>
+                          <span style={{ fontSize: 12, color: T.red }}>
                             L: {s.losses}
                           </span>
                         )}
@@ -1835,7 +2314,7 @@ function Dashboard() {
                       <div
                         style={{
                           fontSize: 12,
-                          color: '#8c8986',
+                          color: T.textSec,
                           marginBottom: 5,
                         }}
                       >
@@ -1846,7 +2325,7 @@ function Dashboard() {
                       <div
                         style={{
                           fontSize: 12,
-                          color: '#6b6966',
+                          color: T.textMuted,
                           lineHeight: 1.6,
                         }}
                       >
@@ -1861,13 +2340,13 @@ function Dashboard() {
                 style={{
                   textAlign: 'center',
                   padding: '40px 20px',
-                  background: 'rgba(255,255,255,0.015)',
-                  border: '1px solid rgba(255,255,255,0.04)',
+                  background: T.surfaceAlt,
+                  border: `1px solid ${T.border}`,
                   borderRadius: 14,
-                  color: '#3a3836',
+                  color: T.textDim,
                 }}
               >
-                <div style={{ fontSize: 13, color: '#4a4846', marginBottom: 6 }}>
+                <div style={{ fontSize: 13, color: T.textMuted, marginBottom: 6 }}>
                   No sessions logged yet
                 </div>
                 <div style={{ fontSize: 11 }}>
@@ -1882,7 +2361,7 @@ function Dashboard() {
             PROFILE TAB
         ══════════════════════════════════════════ */}
         {tab === 'profile' && (
-          <div>
+          <div className="tab-content">
             <div
               style={{
                 fontFamily: "'Syne', sans-serif",
@@ -1890,11 +2369,12 @@ function Dashboard() {
                 fontSize: 22,
                 letterSpacing: '-0.5px',
                 marginBottom: 22,
+                color: T.text,
               }}
             >
               Athlete Profile
             </div>
-            <div style={{ ...cardStyle, marginBottom: 20 }}>
+            <div style={{ ...CS(), marginBottom: 20 }}>
               <div
                 style={{
                   display: 'grid',
@@ -1904,7 +2384,7 @@ function Dashboard() {
               >
                 {profileFields.map((f) => (
                   <div key={f.key}>
-                    <label style={labelStyle}>{f.label}</label>
+                    <label style={LS()}>{f.label}</label>
                     <input
                       type={f.type}
                       value={profile[f.key]}
@@ -1914,13 +2394,13 @@ function Dashboard() {
                           [f.key]: e.target.value,
                         }))
                       }
-                      style={inputStyle}
+                      style={IS()}
                     />
                   </div>
                 ))}
               </div>
               <div style={{ marginTop: 18 }}>
-                <label style={labelStyle}>Notes</label>
+                <label style={LS()}>Notes</label>
                 <textarea
                   value={profile.notes}
                   onChange={(e) =>
@@ -1929,7 +2409,7 @@ function Dashboard() {
                   rows={4}
                   placeholder="Competition goals, injury history, training notes..."
                   style={{
-                    ...inputStyle,
+                    ...IS(),
                     resize: 'vertical',
                     lineHeight: 1.6,
                     fontFamily:
@@ -1942,10 +2422,10 @@ function Dashboard() {
                   marginTop: 14,
                   padding: '10px 14px',
                   borderRadius: 8,
-                  background: 'rgba(82,183,136,0.07)',
-                  border: '1px solid rgba(82,183,136,0.14)',
+                  background: `${T.green}0f`,
+                  border: `1px solid ${T.green}22`,
                   fontSize: 11,
-                  color: '#52b788',
+                  color: T.green,
                 }}
               >
                 All changes save automatically to local storage
@@ -1963,8 +2443,8 @@ function Dashboard() {
             >
               <div
                 style={{
-                  background: 'rgba(82,183,136,0.04)',
-                  border: '1px solid rgba(82,183,136,0.12)',
+                  background: `${T.green}07`,
+                  border: `1px solid ${T.green}1e`,
                   borderRadius: 14,
                   padding: '20px 22px',
                 }}
@@ -1974,7 +2454,7 @@ function Dashboard() {
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: 14,
-                    color: '#52b788',
+                    color: T.green,
                     marginBottom: 14,
                   }}
                 >
@@ -1994,7 +2474,7 @@ function Dashboard() {
                       gap: 9,
                       marginBottom: 9,
                       fontSize: 13,
-                      color: '#6b6966',
+                      color: T.textSec,
                     }}
                   >
                     <div
@@ -2002,7 +2482,7 @@ function Dashboard() {
                         width: 5,
                         height: 5,
                         borderRadius: '50%',
-                        background: '#52b788',
+                        background: T.green,
                         flexShrink: 0,
                       }}
                     />
@@ -2012,8 +2492,8 @@ function Dashboard() {
               </div>
               <div
                 style={{
-                  background: 'rgba(224,82,82,0.04)',
-                  border: '1px solid rgba(224,82,82,0.12)',
+                  background: `${T.red}07`,
+                  border: `1px solid ${T.red}1e`,
                   borderRadius: 14,
                   padding: '20px 22px',
                 }}
@@ -2023,7 +2503,7 @@ function Dashboard() {
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: 14,
-                    color: '#e05252',
+                    color: T.red,
                     marginBottom: 14,
                   }}
                 >
@@ -2043,7 +2523,7 @@ function Dashboard() {
                       gap: 9,
                       marginBottom: 9,
                       fontSize: 13,
-                      color: '#6b6966',
+                      color: T.textSec,
                     }}
                   >
                     <div
@@ -2051,7 +2531,7 @@ function Dashboard() {
                         width: 5,
                         height: 5,
                         borderRadius: '50%',
-                        background: '#e05252',
+                        background: T.red,
                         flexShrink: 0,
                       }}
                     />
@@ -2061,8 +2541,8 @@ function Dashboard() {
               </div>
               <div
                 style={{
-                  background: 'rgba(91,141,238,0.04)',
-                  border: '1px solid rgba(91,141,238,0.12)',
+                  background: `${T.blue}07`,
+                  border: `1px solid ${T.blue}1e`,
                   borderRadius: 14,
                   padding: '20px 22px',
                 }}
@@ -2072,7 +2552,7 @@ function Dashboard() {
                     fontFamily: "'Syne', sans-serif",
                     fontWeight: 700,
                     fontSize: 14,
-                    color: '#5b8dee',
+                    color: T.blue,
                     marginBottom: 14,
                   }}
                 >
@@ -2093,7 +2573,7 @@ function Dashboard() {
                       gap: 9,
                       marginBottom: 9,
                       fontSize: 13,
-                      color: '#6b6966',
+                      color: T.textSec,
                     }}
                   >
                     <div
@@ -2101,13 +2581,419 @@ function Dashboard() {
                         width: 5,
                         height: 5,
                         borderRadius: '50%',
-                        background: '#5b8dee',
+                        background: T.blue,
                         flexShrink: 0,
                       }}
                     />
                     {s}
                   </div>
                 ))}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ══════════════════════════════════════════
+            SETTINGS TAB
+        ══════════════════════════════════════════ */}
+        {tab === 'settings' && (
+          <div className="tab-content">
+            <div
+              style={{
+                fontFamily: "'Syne', sans-serif",
+                fontWeight: 800,
+                fontSize: 22,
+                letterSpacing: '-0.5px',
+                marginBottom: 24,
+                color: T.text,
+              }}
+            >
+              Settings
+            </div>
+
+            {/* Theme Selection */}
+            <div style={{ ...CS(), marginBottom: 20 }}>
+              <div
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  marginBottom: 6,
+                  color: T.text,
+                }}
+              >
+                Theme
+              </div>
+              <div
+                style={{ fontSize: 11, color: T.textMuted, marginBottom: 18 }}
+              >
+                Saved automatically
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
+                  gap: 10,
+                }}
+              >
+                {(Object.entries(THEMES) as [ThemeName, ThemeConfig][]).map(
+                  ([name, tc]) => {
+                    const active = settings.theme === name
+                    const previewBg = tc.bg.startsWith('linear')
+                      ? '#0d1423'
+                      : tc.bg
+                    return (
+                      <button
+                        key={name}
+                        onClick={() =>
+                          setSettings((prev) => ({ ...prev, theme: name }))
+                        }
+                        style={{
+                          padding: '14px 12px',
+                          borderRadius: 12,
+                          border: `1.5px solid ${active ? T.accent : T.border}`,
+                          cursor: 'pointer',
+                          background: active
+                            ? `${T.accent}18`
+                            : T.surfaceAlt,
+                          color: active ? T.accent : T.textSec,
+                          fontWeight: 600,
+                          fontSize: 11,
+                          textAlign: 'center',
+                          transition: anim ? 'all 0.15s' : 'none',
+                          letterSpacing: '0.02em',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: 32,
+                            height: 32,
+                            borderRadius: 8,
+                            background: previewBg,
+                            border: `1px solid ${tc.border}`,
+                            margin: '0 auto 8px',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}
+                        >
+                          <div
+                            style={{
+                              width: 12,
+                              height: 12,
+                              borderRadius: 3,
+                              background: tc.accent,
+                              boxShadow: `0 0 6px ${tc.accent}66`,
+                            }}
+                          />
+                        </div>
+                        {THEME_LABELS[name]}
+                      </button>
+                    )
+                  },
+                )}
+              </div>
+            </div>
+
+            {/* Visual Preferences */}
+            <div style={{ ...CS(), marginBottom: 20 }}>
+              <div
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  marginBottom: 18,
+                  color: T.text,
+                }}
+              >
+                Visual Preferences
+              </div>
+              {[
+                {
+                  key: 'animations' as keyof AppSettings,
+                  label: 'Animations',
+                  desc: 'Smooth transitions and motion effects',
+                },
+                {
+                  key: 'glassmorphism' as keyof AppSettings,
+                  label: 'Glassmorphism',
+                  desc: 'Blurred, translucent card surfaces',
+                },
+              ].map((opt) => {
+                const val = settings[opt.key] as boolean
+                return (
+                  <div
+                    key={opt.key}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '12px 0',
+                      borderBottom: `1px solid ${T.border}`,
+                    }}
+                  >
+                    <div>
+                      <div
+                        style={{ fontSize: 13, color: T.text, fontWeight: 600 }}
+                      >
+                        {opt.label}
+                      </div>
+                      <div style={{ fontSize: 11, color: T.textMuted, marginTop: 2 }}>
+                        {opt.desc}
+                      </div>
+                    </div>
+                    <button
+                      onClick={() =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          [opt.key]: !prev[opt.key as keyof AppSettings],
+                        }))
+                      }
+                      style={{
+                        width: 44,
+                        height: 24,
+                        borderRadius: 12,
+                        border: 'none',
+                        cursor: 'pointer',
+                        background: val
+                          ? T.accent
+                          : T.border,
+                        position: 'relative',
+                        transition: anim ? 'background 0.2s' : 'none',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 18,
+                          height: 18,
+                          borderRadius: 9,
+                          background: val ? '#0a0a0a' : T.textMuted,
+                          position: 'absolute',
+                          top: 3,
+                          left: val ? 23 : 3,
+                          transition: anim ? 'left 0.2s' : 'none',
+                        }}
+                      />
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Widget Visibility */}
+            <div style={{ ...CS(), marginBottom: 20 }}>
+              <div
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  marginBottom: 18,
+                  color: T.text,
+                }}
+              >
+                Dashboard Widgets
+              </div>
+              <div
+                style={{ fontSize: 11, color: T.textMuted, marginBottom: 16 }}
+              >
+                Show or hide sections on the Schedule tab
+              </div>
+              {(
+                [
+                  { key: 'todayHero', label: "Today's Summary" },
+                  { key: 'heatmap', label: 'Weekly Consistency Heatmap' },
+                  { key: 'streak', label: 'Streak Badge in Header' },
+                  { key: 'achievements', label: 'Achievement Badges' },
+                  { key: 'deloadNote', label: 'Deload Note' },
+                ] as { key: keyof AppSettings['widgets']; label: string }[]
+              ).map((w) => {
+                const val = settings.widgets[w.key]
+                return (
+                  <div
+                    key={w.key}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '10px 0',
+                      borderBottom: `1px solid ${T.border}`,
+                    }}
+                  >
+                    <span style={{ fontSize: 13, color: T.text }}>{w.label}</span>
+                    <button
+                      onClick={() =>
+                        setSettings((prev) => ({
+                          ...prev,
+                          widgets: { ...prev.widgets, [w.key]: !prev.widgets[w.key] },
+                        }))
+                      }
+                      style={{
+                        width: 44,
+                        height: 24,
+                        borderRadius: 12,
+                        border: 'none',
+                        cursor: 'pointer',
+                        background: val ? T.accent : T.border,
+                        position: 'relative',
+                        transition: anim ? 'background 0.2s' : 'none',
+                        flexShrink: 0,
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: 18,
+                          height: 18,
+                          borderRadius: 9,
+                          background: val ? '#0a0a0a' : T.textMuted,
+                          position: 'absolute',
+                          top: 3,
+                          left: val ? 23 : 3,
+                          transition: anim ? 'left 0.2s' : 'none',
+                        }}
+                      />
+                    </button>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Streak Summary */}
+            <div style={{ ...CS(), marginBottom: 20 }}>
+              <div
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  marginBottom: 18,
+                  color: T.text,
+                }}
+              >
+                Training Streak
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: '1fr 1fr',
+                  gap: 12,
+                }}
+              >
+                {[
+                  { label: 'Current Streak', value: streak.current, suffix: 'days', color: T.accent },
+                  { label: 'Best Streak', value: streak.best, suffix: 'days', color: T.green },
+                ].map((s) => (
+                  <div
+                    key={s.label}
+                    style={{
+                      background: `${s.color}0f`,
+                      border: `1px solid ${s.color}22`,
+                      borderRadius: 12,
+                      padding: '16px 18px',
+                      textAlign: 'center',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontFamily: "'JetBrains Mono', monospace",
+                        fontSize: 32,
+                        fontWeight: 700,
+                        color: s.color,
+                        lineHeight: 1,
+                      }}
+                    >
+                      {s.value}
+                    </div>
+                    <div style={{ fontSize: 10, color: T.textMuted, marginTop: 6, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                      {s.suffix}
+                    </div>
+                    <div style={{ fontSize: 11, color: T.textSec, marginTop: 4 }}>
+                      {s.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <div style={{ fontSize: 11, color: T.textMuted, marginTop: 14, lineHeight: 1.6 }}>
+                Streak updates when you check off any exercise. Resets if you miss a day.
+              </div>
+            </div>
+
+            {/* Achievement Badges */}
+            <div style={CS()}>
+              <div
+                style={{
+                  fontFamily: "'Syne', sans-serif",
+                  fontWeight: 700,
+                  fontSize: 15,
+                  marginBottom: 6,
+                  color: T.text,
+                }}
+              >
+                Achievements
+              </div>
+              <div
+                style={{ fontSize: 11, color: T.textMuted, marginBottom: 18 }}
+              >
+                {earnedCount}/{BADGE_DEFS.length} earned
+              </div>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+                  gap: 10,
+                }}
+              >
+                {BADGE_DEFS.map((badge) => {
+                  const earned = achievements[badge.key]
+                  return (
+                    <div
+                      key={badge.key}
+                      style={{
+                        padding: '16px 14px',
+                        borderRadius: 12,
+                        background: earned
+                          ? `${T.accent}0f`
+                          : T.surfaceAlt,
+                        border: `1px solid ${earned ? T.accent + '33' : T.border}`,
+                        textAlign: 'center',
+                        opacity: earned ? 1 : 0.45,
+                        transition: anim ? 'opacity 0.4s, background 0.3s, border-color 0.3s' : 'none',
+                      }}
+                    >
+                      <div style={{ fontSize: 26, marginBottom: 8 }}>
+                        {badge.icon}
+                      </div>
+                      <div
+                        style={{
+                          fontSize: 12,
+                          fontWeight: 700,
+                          color: earned ? T.accent : T.textSec,
+                          marginBottom: 4,
+                        }}
+                      >
+                        {badge.label}
+                      </div>
+                      <div
+                        style={{ fontSize: 10, color: T.textMuted, lineHeight: 1.4 }}
+                      >
+                        {badge.desc}
+                      </div>
+                      {earned && (
+                        <div
+                          style={{
+                            marginTop: 8,
+                            fontSize: 9,
+                            color: T.accent,
+                            letterSpacing: '0.12em',
+                            textTransform: 'uppercase',
+                            fontWeight: 700,
+                          }}
+                        >
+                          EARNED
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             </div>
           </div>
